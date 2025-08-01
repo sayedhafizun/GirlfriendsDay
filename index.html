@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day Hafizu ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 157, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(196, 69, 105, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 181, 197, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat,
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff6b9d' fill-opacity='0.02'%3E%3Cpath d='M60 60L30 90L90 90z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .poetry-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .poem-line {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 14px;
+            font-style: italic;
+            font-family: 'Times New Roman', serif;
+            white-space: nowrap;
+            animation: floatPoetry 20s linear infinite;
+        }
+
+        @keyframes floatPoetry {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 0.3;
+            }
+            to {
+                transform: translateX(calc(100vw + 100px));
+                opacity: 0;
+            }
+        }
+
+        .pixel-container {
+            background: rgba(44, 62, 80, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 20px rgba(255, 107, 157, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pixel-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 30px rgba(255, 107, 157, 0.2);
+        }
+
+        .pixel-art {
+            display: grid;
+            gap: 2px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .pixel {
+            width: 8px;
+            height: 8px;
+            border-radius: 1px;
+            animation: sparkle 2s ease-in-out infinite;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .pixel:hover {
+            transform: scale(1.5);
+            box-shadow: 0 0 10px currentColor;
+            z-index: 100;
+            position: relative;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .heart {
+            grid-template-columns: repeat(15, 8px);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .message-text {
+            color: #fff;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin: 20px 0;
+            animation: glow 2s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .message-text:hover {
+            transform: scale(1.05);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 40px #ff6b9d, 0 0 60px #c44569;
+        }
+
+        .love-declaration {
+            color: #ff6b9d;
+            font-size: 32px;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            animation: lovePulse 1.5s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .love-declaration:hover {
+            transform: scale(1.1);
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 50px rgba(196, 69, 105, 0.6);
+        }
+
+        @keyframes lovePulse {
+            0%, 100% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px #ff6b9d; }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 30px #ff6b9d, 0 0 40px #c44569; }
+        }
+
+        .flower {
+            grid-template-columns: repeat(11, 8px);
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .flower:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .miss-you-text {
+            color: #ff6b9d;
+            font-size: 18px;
+            text-align: center;
+            margin: 10px 0;
+            animation: pulse 2s ease-in-out infinite;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .miss-you-text:hover {
+            transform: scale(1.05);
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .poem-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .poem-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .poem-content {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(196, 69, 105, 0.1));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.5s ease;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 107, 157, 0.3);
+        }
+
+        .poem-modal.show .poem-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .poem-text {
+            color: #fff;
+            font-size: 24px;
+            line-height: 1.8;
+            font-family: 'Brush Script MT', 'Lucida Handwriting', 'Segoe Print', 'Comic Sans MS', cursive;
+            font-style: italic;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            margin-bottom: 30px;
+            animation: poemGlow 3s ease-in-out infinite alternate;
+            transform: rotate(-1deg);
+            letter-spacing: 1px;
+            text-align: left;
+            padding: 20px;
+            background:
+                linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.02) 50%, transparent 100%),
+                radial-gradient(circle at 20% 30%, rgba(255,107,157,0.05) 0%, transparent 70%);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .poem-text::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg,
+                rgba(255,107,157,0.1) 0%,
+                rgba(196,69,105,0.1) 25%,
+                rgba(255,107,157,0.1) 50%,
+                rgba(196,69,105,0.1) 75%,
+                rgba(255,107,157,0.1) 100%);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .poem-text::after {
+            content: '♡❤♡';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 20px;
+            animation: sparkleRotate 3s linear infinite;
+        }
+
+        @keyframes sparkleRotate {
+            0% { transform: rotate(0deg); opacity: 0.7; }
+            50% { transform: rotate(180deg); opacity: 1; }
+            100% { transform: rotate(360deg); opacity: 0.7; }
+        }
+
+        @keyframes poemGlow {
+            from { text-shadow: 0 0 20px rgba(255, 107, 157, 0.5), 0 0 30px rgba(196, 69, 105, 0.3); }
+            to { text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 50px rgba(196, 69, 105, 0.5); }
+        }
+
+        .close-poem {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .close-poem:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+        }
+
+        .heart-clickable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .heart-clickable::after {
+            content: "💌 Click me";
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            font-family: 'Courier New', monospace;
+        }
+
+        .heart-clickable:hover::after {
+            opacity: 1;
+        }
+
+        .music-permission {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: all 0.5s ease;
+        }
+
+        .music-permission div {
+            color: #fff;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Georgia', serif;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .music-permission button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #ff1744 100%);
+            border: none;
+            color: white;
+            padding: 20px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            box-shadow:
+                0 10px 30px rgba(255, 107, 157, 0.4),
+                0 0 20px rgba(255, 107, 157, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: heartbeatButton 2s ease-in-out infinite;
+        }
+
+        .music-permission button::before {
+            content: '💖';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            animation: heartPulse 1.5s ease-in-out infinite;
+        }
+
+        .music-permission button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .music-permission button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow:
+                0 15px 40px rgba(255, 107, 157, 0.6),
+                0 0 30px rgba(255, 107, 157, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, #ff1744 0%, #ff6b9d 50%, #c44569 100%);
+        }
+
+        .music-permission button:hover::after {
+            left: 100%;
+        }
+
+        .music-permission button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        @keyframes heartbeatButton {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow:
+                    0 10px 30px rgba(255, 107, 157, 0.4),
+                    0 0 20px rgba(255, 107, 157, 0.3);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow:
+                    0 12px 35px rgba(255, 107, 157, 0.5),
+                    0 0 25px rgba(255, 107, 157, 0.4);
+            }
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="music-permission" id="permissionPopup">
+  <div>Click below to enable background music 🎶</div>
+  <button onclick="enableMusic()">Enable Music</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="assets/Mitski - My Love Mine All Mine.mp3" type="audio/mpeg">
+    <source src="background-music.mp3" type="audio/mpeg">
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+    <div class="stars" id="stars"></div>
+    <div class="poetry-overlay" id="poetry"></div>
+
+    <div class="pixel-container">
+        <h1 class="message-text">Happy Girlfriend Day, Hafiza! 💖</h1>
+
+        <!-- Pixel Art Heart -->
+        <div class="pixel-art heart heart-clickable" id="heart"></div>
+
+        <div class="love-declaration"> <a href="Love-Letter/index.html" style="
+                      display: inline-block;
+                      padding: 10px 20px;
+                      background-color: #ff5e7e;
+                      color: white;
+                      text-decoration: none;
+                      border-radius: 10px;
+                      font-family: cursive;
+                      font-size: 18px;
+                      margin-top: 20px;
+                    ">I LOVE YOU ❤️ </a> </div>
+        <div class="miss-you-text">I Miss You So Much</div>
+
+        <!-- Three Interactive Hearts -->
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div class="pixel-art heart heart-clickable" id="heart1"></div>
+            <div class="pixel-art heart heart-clickable" id="heart2"></div>
+            <div class="pixel-art heart heart-clickable" id="heart3"></div>
+        </div>
+
+        <div class="miss-you-text">You Mean the World to Me! 🌎</div>
+    </div>
+
+    <!-- Original Poem Modal -->
+    <div class="poem-modal" id="poemModal">
+        <div class="poem-content">
+            <div class="poem-text">
+                you are a poetry that most<br>
+                didn't even notice<br><br>
+                but i am lucky for god gave me eyes<br>
+                only eyes that can see you<br><br>
+                the only beautiful poem<br>
+                i would ever need <br><br>
+                -Ojun ♡
+            </div>
+            <button class="close-poem" onclick="closePoemModal()">Close ❤️</button>
+        </div>
+    </div>
+
+    <!-- Heart Message Modals -->
+    <div class="poem-modal" id="heartModal1">
+        <div class="poem-content">
+            <div class="poem-text">
+                ☽ You are my moon<br>
+                and your smile will always<br>
+                be my moonlight 🌙✨<br><br>
+                ~ forever yours ♡
+            </div>
+            <button class="close-poem" onclick="closeHeartModal('heartModal1')">Close ❤️</button>
+        </div>
+    </div>
+
+    <div class="poem-modal" id="heartModal2">
+        <div class="poem-content">
+            <div class="poem-text">
+                🌑 You glow up my world<br>
+                as the moon glows up<br>
+                the dark evil night 🌙💫<br><br>
+                ~ my shining star ♡
+            </div>
+            <button class="close-poem" onclick="closeHeartModal('heartModal2')">Close ❤️</button>
+        </div>
+    </div>
+
+    <div class="poem-modal" id="heartModal3">
+        <div class="poem-content">
+            <div class="poem-text">
+                💖 My love,<br>
+                you are everything to me,<br><br>
+                I LOVE YOU! 💕🌕<br><br>
+                ~ always & forever ♡
+            </div>
+            <button class="close-poem" onclick="closeHeartModal('heartModal3')">Close ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function enableMusic() {
+            const music = document.getElementById("bgMusic");
+            const popup = document.getElementById("permissionPopup");
+
+            // First check if the audio file exists
+            music.load(); // Reload the audio element
+
+            music.play().then(() => {
+                popup.style.display = "none";
+                console.log("Music started successfully!");
+            }).catch((err) => {
+                console.error("Music failed to play:", err);
+
+                // Hide popup even if music fails, so user can still see the page
+                popup.style.display = "none";
+
+                // Show a friendly message
+                alert("Music couldn't play automatically, but you can still enjoy the beautiful page! 💖\n\nTip: Make sure 'Mitski - My Love Mine All Mine.mp3' is in the same folder as this HTML file.");
+            });
+  }
+
+  function openLetter() {
+    document.getElementById('letter').style.display = 'block';
+  }
+
+  function closeLetter() {
+    document.getElementById('letter').style.display = 'none';
+  }
+        // Heart pixel art pattern
+        const heartPattern = [
+            [0,0,1,1,1,0,0,0,1,1,1,0,0,0,0],
+            [0,1,2,2,2,1,0,1,2,2,2,1,0,0,0],
+            [1,2,2,2,2,2,1,2,2,2,2,2,1,0,0],
+            [1,2,2,2,2,2,2,2,2,2,2,2,1,0,0],
+            [1,2,2,2,2,2,2,2,2,2,2,2,1,0,0],
+            [0,1,2,2,2,2,2,2,2,2,2,1,0,0,0],
+            [0,0,1,2,2,2,2,2,2,2,1,0,0,0,0],
+            [0,0,0,1,2,2,2,2,2,1,0,0,0,0,0],
+            [0,0,0,0,1,2,2,2,1,0,0,0,0,0,0],
+            [0,0,0,0,0,1,2,1,0,0,0,0,0,0,0],
+            [0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+        ];
+
+        // Remove old flower pattern variables since we're using hearts now
+
+        // Color palettes
+        const heartColors = ['transparent', '#ff1744', '#ff6b9d', '#ffc1cc'];
+
+        function createPixelArt(containerId, pattern, colors) {
+            const container = document.getElementById(containerId);
+            pattern.forEach((row, rowIndex) => {
+                row.forEach((colorIndex, colIndex) => {
+                    const pixel = document.createElement('div');
+                    pixel.className = 'pixel';
+                    pixel.style.backgroundColor = colors[colorIndex];
+                    pixel.style.animationDelay = `${(rowIndex + colIndex) * 0.1}s`;
+                    container.appendChild(pixel);
+                });
+            });
+        }
+
+        // Create all pixel art - hearts only now
+        createPixelArt('heart', heartPattern, heartColors);
+        createPixelArt('heart1', heartPattern, ['transparent', '#ff69b4', '#ff1493', '#ffc0cb']); // Hot pink heart
+        createPixelArt('heart2', heartPattern, ['transparent', '#9370db', '#8a2be2', '#dda0dd']); // Purple heart
+        createPixelArt('heart3', heartPattern, ['transparent', '#ff6347', '#dc143c', '#ffb6c1']); // Red-orange heart
+
+        // Create twinkling stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        createStars();
+
+        // Create floating poetry lines
+        const poetryLines = [
+            "In dreams of you, my heart finds peace...",
+            "Distance fades when love is true...",
+            "Every heartbeat whispers your name...",
+            "Stars remember the day we met...",
+            "Your smile lives in my memories...",
+            "Love knows no boundaries of time...",
+            "In your eyes, I found my home...",
+            "My soul dances to your laughter...",
+            "Forever begins with every kiss...",
+            "You are my favorite hello and hardest goodbye...",
+            "Love is the poetry the heart writes...",
+            "In silence, my heart speaks your name..."
+        ];
+
+        function createPoetryLine() {
+            const poetry = document.getElementById('poetry');
+            const line = document.createElement('div');
+            line.className = 'poem-line';
+            line.textContent = poetryLines[Math.floor(Math.random() * poetryLines.length)];
+            line.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+            line.style.animationDelay = '0s';
+            line.style.animationDuration = (15 + Math.random() * 10) + 's';
+            poetry.appendChild(line);
+
+            setTimeout(() => {
+                line.remove();
+            }, 25000);
+        }
+
+        // Create poetry lines periodically
+        setInterval(createPoetryLine, 3000);
+
+        // Initial poetry lines
+        setTimeout(() => createPoetryLine(), 1000);
+        setTimeout(() => createPoetryLine(), 2000);
+
+        // Add floating hearts effect
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.bottom = '-50px';
+            heart.style.fontSize = '20px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '1000';
+            heart.style.animation = 'floatUp 4s ease-out forwards';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        // Add CSS for floating hearts
+        const style = document.createElement('style');
+        style.textContent += `
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Create floating hearts periodically
+        setInterval(createFloatingHeart, 2000);
+
+        // Heart modal functionality
+        function showHeartModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('show');
+        }
+
+        function closeHeartModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('show');
+        }
+
+        function showPoemModal() {
+            const modal = document.getElementById('poemModal');
+            modal.classList.add('show');
+        }
+
+        function closePoemModal() {
+            const modal = document.getElementById('poemModal');
+            modal.classList.remove('show');
+        }
+
+        // Add click events to all hearts
+        document.getElementById('heart').addEventListener('click', showPoemModal);
+        document.getElementById('heart1').addEventListener('click', () => showHeartModal('heartModal1'));
+        document.getElementById('heart2').addEventListener('click', () => showHeartModal('heartModal2'));
+        document.getElementById('heart3').addEventListener('click', () => showHeartModal('heartModal3'));
+
+        // Close modals when clicking outside the content
+        document.getElementById('poemModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePoemModal();
+            }
+        });
+
+        document.getElementById('heartModal1').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeHeartModal('heartModal1');
+            }
+        });
+
+        document.getElementById('heartModal2').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeHeartModal('heartModal2');
+            }
+        });
+
+        document.getElementById('heartModal3').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeHeartModal('heartModal3');
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePoemModal();
+                closeHeartModal('heartModal1');
+                closeHeartModal('heartModal2');
+                closeHeartModal('heartModal3');
+            }
+        });
+    </script>
+</body>
+</html>
